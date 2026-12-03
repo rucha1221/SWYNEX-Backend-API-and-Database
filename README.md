@@ -20,6 +20,7 @@ This repository contains the backend implementation completed as part of **Task 
 
 ## Project Structure
 
+```text
 backend/
 │
 ├── controllers/       # Handles application logic
@@ -34,6 +35,7 @@ backend/
 │
 ├── package.json
 └── package-lock.json
+```
 
 ## Installation and Setup
 
@@ -57,7 +59,7 @@ npm install
 
 **4. Configure environment variables**
 
-Create a `.env` file using `.env.example` and add the required configuration values.
+Create a `.env` file in the project root and add the required environment variables.
 
 **5. Start the server**
 
