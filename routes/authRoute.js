@@ -11,16 +11,17 @@ router.post("/signup", wrapAsync(authController.postSignup));
 
 router.get("/login", authController.getLogin);
 
-// router.post("/login", passport.authenticate("local",
-//     { failureRedirect: "/login", failureFlash: true }),
-//     (req, res) => {
-
-//         // res.redirect("/notes");
-//         res.status(200).json({message: "Logged in successfully"});
-// });
-
 router.post("/login", authController.postLogin);
 
 router.post("/logout", authController.postLogout);
+
+router.get("/check-auth", (req, res) => {
+    if (req.isAuthenticated()) {
+        return res.status(200).json({ isAuthenticated: true });
+    }
+
+    res.status(401).json({ isAuthenticated: false });
+});
+
 
 module.exports = router;

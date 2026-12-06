@@ -36,13 +36,22 @@ module.exports.postNotes = async(req, res)=>{
     res.status(201).json({message: "Note created"});
 }
 
-module.exports.getNotesById = async(req, res)=>{
-    const {id} = req.params;
+module.exports.getNotesById = async (req, res) => {
+    const { id } = req.params;
 
-    const note = await Note.findById(id);
+    const note = await Note.findOne({
+        _id: id,
+        user: req.user._id
+    });
 
-    res.send(note);
-}
+    if (!note) {
+        return res.status(404).json({
+            message: "Note not found"
+        });
+    }
+
+    res.status(200).json(note);
+};
 
 module.exports.updateNote = async(req, res)=>{
     const {title, content} = req.body;
