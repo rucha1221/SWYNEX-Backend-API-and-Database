@@ -16,6 +16,7 @@ const User = require("./models/user.js");
 const AuthRoute = require("./routes/authRoute.js");
 const NoteRoute = require("./routes/noteRoute.js");
 const flash = require("connect-flash");
+const cors = require("cors");
 
 main().then(()=>{
     console.log("Database Connection Established");
@@ -25,9 +26,6 @@ main().then(()=>{
 async function main(){
     await mongoose.connect(url);
 }
-
-app.use(express.urlencoded({extended: true}));
-app.use(express.json());
 
 const store = MongoStore.create({
     mongoUrl: url,
@@ -52,6 +50,15 @@ const sessionOptions = {
         httpOnly: true,
     }
 };
+
+
+app.use(express.urlencoded({extended: true}));
+app.use(express.json());
+app.use(cors({
+    origin: "http://localhost:5173",
+    credentials: true
+}));
+
 
 app.use(session(sessionOptions));
 app.use(flash());

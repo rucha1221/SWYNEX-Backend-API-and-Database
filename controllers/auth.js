@@ -10,7 +10,6 @@ module.exports.getSignup = (req, res) => {
 module.exports.postSignup = async (req, res, next) => {
     try {
         const { email, username, password } = req.body;
-
         if (!email || !username || !password) {
             return res.status(400).json({ message: "All fields are required" });
         }
